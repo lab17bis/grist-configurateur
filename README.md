@@ -2,7 +2,7 @@
 
 > **Une seule adresse pour tous les widgets Grist du Lab 17 bis.** Dans une vue Grist, ce lanceur affiche la liste des widgets, au Système de design de l'État (DSFR). Vous en choisissez un : il prend la place du lanceur dans la vue, comme si vous aviez saisi son adresse vous-même.
 
-Adresse à retenir : `https://lab17bis.github.io/grist-widgets/`
+Adresse à retenir (version stable) : `https://lab17bis.github.io/grist-widgets/v1/`
 
 Ouverte hors de Grist, la même adresse présente les widgets et ouvre leurs démonstrations, avec des données fictives.
 
@@ -19,7 +19,7 @@ Chaque widget du Lab a sa propre adresse (`…/grist-reunion/v1/`, `…/grist-ca
 
 ## L'utiliser
 
-1. Dans un document Grist, ajoutez une page ou une vue **Personnalisé**, choisissez *URL personnalisée* et saisissez `https://lab17bis.github.io/grist-widgets/`.
+1. Dans un document Grist, ajoutez une page ou une vue **Personnalisé**, choisissez *URL personnalisée* et saisissez `https://lab17bis.github.io/grist-widgets/v1/`.
 2. Accordez l'**accès complet au document** (panneau de droite, *Accès*). Le lanceur en a besoin pour modifier sa propre vue.
 3. Cliquez sur **Utiliser ce widget** sous le widget voulu. La vue se recharge avec le widget, qui propose ensuite sa propre installation.
 
