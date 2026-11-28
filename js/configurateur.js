@@ -1,11 +1,11 @@
 /*
  * grist-configurateur : une seule adresse pour ajouter n'importe quel widget du Lab 17 bis dans Grist.
  *
- * Dans une vue Grist, le lanceur affiche la liste des widgets (widgets.json). Au choix d'un widget, il remplace
+ * Dans une vue Grist, le configurateur affiche la liste des widgets (widgets.json). Au choix d'un widget, il remplace
  * l'adresse de sa propre vue par celle du widget choisi : la vue devient exactement celle qu'on aurait obtenue en
- * collant l'adresse du widget à la main. Aucun cadre dans un cadre, aucune option ajoutée : le lanceur disparaît.
+ * collant l'adresse du widget à la main. Aucun cadre dans un cadre, aucune option ajoutée : le configurateur disparaît.
  *
- * Pour retrouver sa vue parmi celles du document, le lanceur cherche les vues personnalisées qui portent sa propre
+ * Pour retrouver sa vue parmi celles du document, le configurateur cherche les vues personnalisées qui portent sa propre
  * adresse. S'il y en a une seule, c'est la sienne. S'il y en a plusieurs, il ne devine pas : il donne l'adresse à coller.
  * (Une option posée par un widget reste « non enregistrée » dans Grist tant qu'on ne clique pas sur Enregistrer :
  * elle ne peut pas servir à reconnaître la vue.) Il faut l'accès complet au document.
@@ -24,7 +24,7 @@
   function adresseSure(u) {
     try { var x = new URL(u); return x.protocol === 'https:' && x.hostname === 'lab17bis.github.io' ? x.href : ''; } catch (e) { return ''; }
   }
-  // Adresse du lanceur sans paramètres ni « index.html », pour la comparer à celle des vues.
+  // Adresse du configurateur sans paramètres ni « index.html », pour la comparer à celle des vues.
   function normale(u) {
     try { var x = new URL(u, location.href); return (x.origin + x.pathname).replace(/index\.html$/, '').replace(/\/?$/, '/'); } catch (e) { return ''; }
   }
@@ -54,7 +54,7 @@
     liste.innerHTML = h;
   }
 
-  // Trouve la vue du lanceur (celle qui porte le jeton) et remplace son adresse par celle du widget choisi.
+  // Trouve la vue du configurateur (celle qui porte le jeton) et remplace son adresse par celle du widget choisi.
   function installer(w) {
     var u = adresseSure(w.adresse);
     var moi = normale(location.href), plusieurs = false;
@@ -74,12 +74,12 @@
       o.customView = JSON.stringify(cv);
       var maj = { options: JSON.stringify(o) };
       if (!String(s.title || '').trim()) maj.title = w.nom;
-      // Grist recharge la vue avec la nouvelle adresse : le lanceur disparaît.
+      // Grist recharge la vue avec la nouvelle adresse : le configurateur disparaît.
       return grist.docApi.applyUserActions([['UpdateRecord', '_grist_Views_section', s.id, maj]]);
     }).catch(function (err) {
       Array.prototype.forEach.call(boutons, function (b) { b.disabled = false; });
       var droits = /access|permission|droit|denied|blocked/i.test(String((err && err.message) || err));
-      message('error', (plusieurs ? 'Plusieurs vues de ce document utilisent le lanceur : il ne peut pas savoir laquelle est celle-ci.' : droits ? 'Grist a refusé la modification de la vue : il faut pouvoir modifier la structure du document (propriétaire ou éditeur) et l\'accès complet au document.' :
+      message('error', (plusieurs ? 'Plusieurs vues de ce document utilisent le configurateur : il ne peut pas savoir laquelle est celle-ci.' : droits ? 'Grist a refusé la modification de la vue : il faut pouvoir modifier la structure du document (propriétaire ou éditeur) et l\'accès complet au document.' :
         'La vue n\'a pas pu être modifiée automatiquement.') +
         ' Vous pouvez le faire à la main : dans le panneau de la vue (<em>Widget personnalisé</em>), remplacez l\'adresse par <code class="lw-adresse">' + esc(u) + '</code>, puis accordez l\'accès complet.');
     });
@@ -96,10 +96,10 @@
     catalogue = j;
     if (DEMO) { rendre(); return; }
     grist.ready({ requiredAccess: 'full' });
-    // Sans accès complet, Grist refuse la lecture des vues : le lanceur le dit au lieu d'échouer au clic.
+    // Sans accès complet, Grist refuse la lecture des vues : le configurateur le dit au lieu d'échouer au clic.
     return grist.docApi.fetchTable('_grist_Views_section').then(rendre, function () {
       liste.innerHTML = '';
-      message('warning', 'Le lanceur a besoin de l\'<strong>accès complet au document</strong> pour installer un widget dans cette vue. Accordez-le dans le panneau de droite (<em>Widget personnalisé › Accès</em>).');
+      message('warning', 'Le configurateur a besoin de l\'<strong>accès complet au document</strong> pour installer un widget dans cette vue. Accordez-le dans le panneau de droite (<em>Widget personnalisé › Accès</em>).');
     });
   }).catch(function () { liste.innerHTML = ''; message('error', 'Liste des widgets illisible. Rechargez la page.'); });
 })();

@@ -1,5 +1,5 @@
 {
-  "description": "Liste des widgets proposés par le lanceur. Chaque entrée : identifiant, nom, famille, description courte, adresse de la version stable à ouvrir dans Grist, accès demandé.",
+  "description": "Liste des widgets proposés par le configurateur. Chaque entrée : identifiant, nom, famille, description courte, adresse de la version stable à ouvrir dans Grist, accès demandé.",
   "familles": ["Faire ensemble", "Organiser et suivre", "Montrer et diffuser", "Recueillir et publier"],
   "widgets": [
     { "id": "reunion", "nom": "Réunions", "famille": "Faire ensemble", "description": "Ordre du jour participatif, séance, compte rendu et suivi des actions.", "adresse": "https://lab17bis.github.io/grist-reunion/v1/", "acces": "full" },

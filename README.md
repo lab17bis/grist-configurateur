@@ -1,6 +1,6 @@
 # grist-configurateur
 
-> **Une seule adresse pour tous les widgets Grist du Lab 17 bis.** Dans une vue Grist, ce lanceur affiche la liste des widgets, au Système de design de l'État (DSFR). Vous en choisissez un : il prend la place du lanceur dans la vue, comme si vous aviez saisi son adresse vous-même.
+> **Une seule adresse pour tous les widgets Grist du Lab 17 bis.** Dans une vue Grist, ce configurateur affiche la liste des widgets, au Système de design de l'État (DSFR). Vous en choisissez un : il prend la place du configurateur dans la vue, comme si vous aviez saisi son adresse vous-même.
 
 Adresse à retenir (version stable) : `https://lab17bis.github.io/grist-configurateur/v1/`
 
@@ -8,7 +8,7 @@ Ouverte hors de Grist, la même adresse présente les widgets et ouvre leurs dé
 
 ## À quoi ça sert
 
-Chaque widget du Lab a sa propre adresse (`…/grist-reunion/v1/`, `…/grist-carte/v1/`…). Le lanceur évite de les chercher : la personne qui monte un document Grist n'a plus qu'une adresse à connaître. Les personnes qui utilisent ensuite le document ne voient jamais le lanceur : la vue porte directement le widget choisi.
+Chaque widget du Lab a sa propre adresse (`…/grist-reunion/v1/`, `…/grist-carte/v1/`…). Le configurateur évite de les chercher : la personne qui monte un document Grist n'a plus qu'une adresse à connaître. Les personnes qui utilisent ensuite le document ne voient jamais le configurateur : la vue porte directement le widget choisi.
 
 | Famille | Widgets |
 | --- | --- |
@@ -20,19 +20,19 @@ Chaque widget du Lab a sa propre adresse (`…/grist-reunion/v1/`, `…/grist-ca
 ## L'utiliser
 
 1. Dans un document Grist, ajoutez une page ou une vue **Personnalisé**, choisissez *URL personnalisée* et saisissez `https://lab17bis.github.io/grist-configurateur/v1/`.
-2. Accordez l'**accès complet au document** (panneau de droite, *Accès*). Le lanceur en a besoin pour modifier sa propre vue.
+2. Accordez l'**accès complet au document** (panneau de droite, *Accès*). Le configurateur en a besoin pour modifier sa propre vue.
 3. Cliquez sur **Utiliser ce widget** sous le widget voulu. La vue se recharge avec le widget, qui propose ensuite sa propre installation.
 
-**Changer de widget** : dans le panneau de la vue (*Widget personnalisé*), remplacez l'adresse par celle du lanceur, puis choisissez un autre widget. Les tables créées par le premier widget restent dans le document.
+**Changer de widget** : dans le panneau de la vue (*Widget personnalisé*), remplacez l'adresse par celle du configurateur, puis choisissez un autre widget. Les tables créées par le premier widget restent dans le document.
 
 ## Comment ça marche
 
-Le lanceur ne met pas de cadre dans un cadre et n'ajoute rien au document. Au clic, il :
+Le configurateur ne met pas de cadre dans un cadre et n'ajoute rien au document. Au clic, il :
 1. pose une option temporaire sur sa vue (un jeton), pour la reconnaître ;
 2. relit les vues du document et retrouve celle qui porte ce jeton ;
 3. remplace l'adresse de cette vue par celle du widget choisi, avec l'accès complet, et efface ses options.
 
-Grist recharge alors la vue avec le widget. Si la modification échoue (droits insuffisants, vue introuvable), le lanceur affiche l'adresse du widget à coller à la main.
+Grist recharge alors la vue avec le widget. Si la modification échoue (droits insuffisants, vue introuvable), le configurateur affiche l'adresse du widget à coller à la main.
 
 **Droits** : modifier une vue demande de pouvoir modifier la structure du document (propriétaire, ou éditeur sans règle d'accès contraire).
 
@@ -40,11 +40,11 @@ Grist recharge alors la vue avec le widget. Si la modification échoue (droits i
 
 ## Le reprendre et l'adapter
 
-- **L'héberger chez vous** : copiez le dépôt (*Fork*), activez GitHub Pages, puis modifiez `widgets.json` (et la vérification d'adresse dans `js/lanceur.js` si vos widgets sont ailleurs). Aucune compilation.
+- **L'héberger chez vous** : copiez le dépôt (*Fork*), activez GitHub Pages, puis modifiez `widgets.json` (et la vérification d'adresse dans `js/configurateur.js` si vos widgets sont ailleurs). Aucune compilation.
 
 | Fichier | Rôle |
 | --- | --- |
-| `index.html`, `js/lanceur.js`, `css/lanceur.css` | Le lanceur |
+| `index.html`, `js/configurateur.js`, `css/configurateur.css` | Le configurateur |
 | `widgets.json` | La liste des widgets proposés |
 | `vendor/dsfr/` | Système de design de l'État |
 | `outils/figer-version.sh` | Copie la version en cours dans `vN/` |
