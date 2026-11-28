@@ -1,5 +1,5 @@
 /*
- * grist-widgets : une seule adresse pour ajouter n'importe quel widget du Lab 17 bis dans Grist.
+ * grist-configurateur : une seule adresse pour ajouter n'importe quel widget du Lab 17 bis dans Grist.
  *
  * Dans une vue Grist, le lanceur affiche la liste des widgets (widgets.json). Au choix d'un widget, il remplace
  * l'adresse de sa propre vue par celle du widget choisi : la vue devient exactement celle qu'on aurait obtenue en
