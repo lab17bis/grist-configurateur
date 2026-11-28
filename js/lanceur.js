@@ -5,8 +5,10 @@
  * l'adresse de sa propre vue par celle du widget choisi : la vue devient exactement celle qu'on aurait obtenue en
  * collant l'adresse du widget à la main. Aucun cadre dans un cadre, aucune option ajoutée : le lanceur disparaît.
  *
- * Pour retrouver sa vue parmi celles du document, le lanceur pose une option temporaire (un jeton) sur sa vue,
- * relit les vues du document et garde celle qui porte ce jeton. Il faut l'accès complet au document.
+ * Pour retrouver sa vue parmi celles du document, le lanceur cherche les vues personnalisées qui portent sa propre
+ * adresse. S'il y en a une seule, c'est la sienne. S'il y en a plusieurs, il ne devine pas : il donne l'adresse à coller.
+ * (Une option posée par un widget reste « non enregistrée » dans Grist tant qu'on ne clique pas sur Enregistrer :
+ * elle ne peut pas servir à reconnaître la vue.) Il faut l'accès complet au document.
  * Hors de Grist (page ouverte directement), la liste propose d'ouvrir la démonstration de chaque widget.
  */
 (function () {
@@ -21,6 +23,10 @@
   }
   function adresseSure(u) {
     try { var x = new URL(u); return x.protocol === 'https:' && x.hostname === 'lab17bis.github.io' ? x.href : ''; } catch (e) { return ''; }
+  }
+  // Adresse du lanceur sans paramètres ni « index.html », pour la comparer à celle des vues.
+  function normale(u) {
+    try { var x = new URL(u, location.href); return (x.origin + x.pathname).replace(/index\.html$/, '').replace(/\/?$/, '/'); } catch (e) { return ''; }
   }
   function lignes(c) {
     var ids = c.id || [], r = [];
@@ -51,17 +57,16 @@
   // Trouve la vue du lanceur (celle qui porte le jeton) et remplace son adresse par celle du widget choisi.
   function installer(w) {
     var u = adresseSure(w.adresse);
-    var jeton = 'lw-' + Date.now().toString(36) + Math.random().toString(36).slice(2);
+    var moi = normale(location.href), plusieurs = false;
     var boutons = liste.querySelectorAll('button[data-widget]');
     Array.prototype.forEach.call(boutons, function (b) { b.disabled = true; });
     message('info', 'Installation de « ' + esc(w.nom) + ' »…');
-    return grist.setOption('lanceur', jeton).then(function () {
-      return grist.docApi.fetchTable('_grist_Views_section');
-    }).then(function (c) {
+    return grist.docApi.fetchTable('_grist_Views_section').then(function (c) {
       var trouvees = lignes(c).filter(function (s) {
         if (s.parentKey !== 'custom') return false;
-        try { return JSON.stringify(JSON.parse(s.options || '{}')).indexOf(jeton) >= 0; } catch (e) { return false; }
+        try { var o = JSON.parse(s.options || '{}'), v = typeof o.customView === 'string' ? JSON.parse(o.customView) : (o.customView || {}); return normale(v.url || '') === moi; } catch (e) { return false; }
       });
+      plusieurs = trouvees.length > 1;
       if (trouvees.length !== 1) throw new Error('vue introuvable');
       var s = trouvees[0], o = JSON.parse(s.options || '{}'), cv = {};
       try { cv = typeof o.customView === 'string' ? JSON.parse(o.customView) : (o.customView || {}); } catch (e) { cv = {}; }
@@ -74,7 +79,7 @@
     }).catch(function (err) {
       Array.prototype.forEach.call(boutons, function (b) { b.disabled = false; });
       var droits = /access|permission|droit|denied|blocked/i.test(String((err && err.message) || err));
-      message('error', (droits ? 'Grist a refusé la modification de la vue : il faut pouvoir modifier la structure du document (propriétaire ou éditeur) et l\'accès complet au document.' :
+      message('error', (plusieurs ? 'Plusieurs vues de ce document utilisent le lanceur : il ne peut pas savoir laquelle est celle-ci.' : droits ? 'Grist a refusé la modification de la vue : il faut pouvoir modifier la structure du document (propriétaire ou éditeur) et l\'accès complet au document.' :
         'La vue n\'a pas pu être modifiée automatiquement.') +
         ' Vous pouvez le faire à la main : dans le panneau de la vue (<em>Widget personnalisé</em>), remplacez l\'adresse par <code class="lw-adresse">' + esc(u) + '</code>, puis accordez l\'accès complet.');
     });
