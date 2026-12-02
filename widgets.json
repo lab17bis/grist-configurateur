@@ -1,17 +1,17 @@
 {
-  "description": "Liste des widgets proposés par le configurateur. Chaque entrée : identifiant, nom, famille, description courte, adresse de la version stable à ouvrir dans Grist, accès demandé.",
-  "familles": ["Faire ensemble", "Organiser et suivre", "Montrer et diffuser", "Recueillir et publier"],
+  "description": "Liste des widgets proposés par le configurateur. Chaque entrée : identifiant, nom, catégorie (l'usage principal du widget), description courte, adresse de la version stable à ouvrir dans Grist, accès demandé.",
+  "categories": ["Suivre", "Documenter", "Décider", "Collecter", "Valoriser", "Visualiser", "Organiser", "Faciliter"],
   "widgets": [
-    { "id": "reunion", "nom": "Réunions", "famille": "Faire ensemble", "description": "Ordre du jour participatif, séance, compte rendu et suivi des actions.", "adresse": "https://lab17bis.github.io/grist-reunion/v1/", "acces": "full" },
-    { "id": "management", "nom": "Management visuel", "famille": "Faire ensemble", "description": "Priorités, signalements et escalades, charge de l'équipe, à deux niveaux.", "adresse": "https://lab17bis.github.io/grist-management/v1/", "acces": "full" },
-    { "id": "consultation", "nom": "Consultation", "famille": "Faire ensemble", "description": "Propositions, critères et vote, avec page publique.", "adresse": "https://lab17bis.github.io/grist-consultation/v1/", "acces": "full" },
-    { "id": "projet", "nom": "Suivi de projets", "famille": "Organiser et suivre", "description": "Base des projets, plan d'action, journal, documents et rendez-vous.", "adresse": "https://lab17bis.github.io/grist-projet/v1/", "acces": "full" },
-    { "id": "catalogue", "nom": "Catalogue", "famille": "Organiser et suivre", "description": "Cartes, fiches, recherche et filtres sur une table.", "adresse": "https://lab17bis.github.io/grist-catalogue/v1/", "acces": "full" },
-    { "id": "annuaire", "nom": "Annuaire", "famille": "Organiser et suivre", "description": "Personnes et structures, doublons, fiche de chacun.", "adresse": "https://lab17bis.github.io/grist-annuaire/v1/", "acces": "full" },
-    { "id": "graphique", "nom": "Graphiques et tableaux de bord", "famille": "Montrer et diffuser", "description": "Indicateurs chiffrés, graphiques et tableaux.", "adresse": "https://lab17bis.github.io/grist-graphique/v1/", "acces": "full" },
-    { "id": "carte", "nom": "Carte", "famille": "Montrer et diffuser", "description": "Les lignes d'une table sur une carte au fond de l'IGN.", "adresse": "https://lab17bis.github.io/grist-carte/v1/", "acces": "full" },
-    { "id": "graphe", "nom": "Graphe et organigramme", "famille": "Montrer et diffuser", "description": "Les acteurs et leurs liens, ou un organigramme.", "adresse": "https://lab17bis.github.io/grist-graphe/v1/", "acces": "full" },
-    { "id": "questionnaire", "nom": "Questionnaire", "famille": "Recueillir et publier", "description": "Éditeur de questionnaire avec logique conditionnelle.", "adresse": "https://lab17bis.github.io/grist-questionnaire/v1/editeur.html", "acces": "full" },
-    { "id": "portail", "nom": "Portail", "famille": "Recueillir et publier", "description": "Rassemble les pages publiques des outils en un site.", "adresse": "https://lab17bis.github.io/grist-portail/v1/widget.html", "acces": "full" }
+    { "id": "management", "nom": "Management visuel", "categorie": "Suivre", "description": "Priorités, signalements et escalades, charge de l'équipe, à deux niveaux.", "adresse": "https://lab17bis.github.io/grist-management/v1/", "acces": "full" },
+    { "id": "projet", "nom": "Suivi de projets", "categorie": "Suivre", "description": "Base des projets, plan d'action, journal, documents et rendez-vous.", "adresse": "https://lab17bis.github.io/grist-projet/v1/", "acces": "full" },
+    { "id": "reunion", "nom": "Réunions", "categorie": "Documenter", "description": "Ordre du jour participatif, séance, compte rendu et suivi des actions.", "adresse": "https://lab17bis.github.io/grist-reunion/v1/", "acces": "full" },
+    { "id": "consultation", "nom": "Consultation", "categorie": "Décider", "description": "Propositions, critères et vote, avec page publique.", "adresse": "https://lab17bis.github.io/grist-consultation/v1/", "acces": "full" },
+    { "id": "questionnaire", "nom": "Questionnaire", "categorie": "Collecter", "description": "Éditeur de questionnaire avec logique conditionnelle.", "adresse": "https://lab17bis.github.io/grist-questionnaire/v1/editeur.html", "acces": "full" },
+    { "id": "catalogue", "nom": "Catalogue", "categorie": "Valoriser", "description": "Cartes, fiches, recherche et filtres sur une table.", "adresse": "https://lab17bis.github.io/grist-catalogue/v1/", "acces": "full" },
+    { "id": "graphique", "nom": "Graphiques et tableaux de bord", "categorie": "Visualiser", "description": "Indicateurs chiffrés, graphiques et tableaux.", "adresse": "https://lab17bis.github.io/grist-graphique/v1/", "acces": "full" },
+    { "id": "carte", "nom": "Carte", "categorie": "Visualiser", "description": "Les lignes d'une table sur une carte au fond de l'IGN.", "adresse": "https://lab17bis.github.io/grist-carte/v1/", "acces": "full" },
+    { "id": "annuaire", "nom": "Annuaire", "categorie": "Organiser", "description": "Personnes et structures, doublons, fiche de chacun.", "adresse": "https://lab17bis.github.io/grist-annuaire/v1/", "acces": "full" },
+    { "id": "graphe", "nom": "Graphe et organigramme", "categorie": "Organiser", "description": "Les acteurs et leurs liens, ou un organigramme.", "adresse": "https://lab17bis.github.io/grist-graphe/v1/", "acces": "full" },
+    { "id": "portail", "nom": "Portail", "categorie": "Faciliter", "description": "Rassemble les pages publiques des outils en un site.", "adresse": "https://lab17bis.github.io/grist-portail/v1/widget.html", "acces": "full" }
   ]
 }

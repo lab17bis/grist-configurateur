@@ -10,12 +10,18 @@ Ouverte hors de Grist, la même adresse présente les widgets et ouvre leurs dé
 
 Chaque widget du Lab a sa propre adresse (`…/grist-reunion/v1/`, `…/grist-carte/v1/`…). Le configurateur évite de les chercher : la personne qui monte un document Grist n'a plus qu'une adresse à connaître. Les personnes qui utilisent ensuite le document ne voient jamais le configurateur : la vue porte directement le widget choisi.
 
-| Famille | Widgets |
+| Catégorie (usage principal) | Widgets |
 | --- | --- |
-| Faire ensemble | Réunions, management visuel, consultation |
-| Organiser et suivre | Suivi de projets, catalogue, annuaire |
-| Montrer et diffuser | Graphiques et tableaux de bord, carte, graphe et organigramme |
-| Recueillir et publier | Questionnaire (éditeur), portail |
+| Suivre | Management visuel, suivi de projets |
+| Documenter | Réunions |
+| Décider | Consultation |
+| Collecter | Questionnaire (éditeur) |
+| Valoriser | Catalogue |
+| Visualiser | Graphiques et tableaux de bord, carte |
+| Organiser | Graphe et organigramme, annuaire |
+| Faciliter | Portail |
+
+La liste est rangée par catégorie, chaque carte rappelle la sienne.
 
 ## L'utiliser
 
@@ -36,7 +42,7 @@ Grist recharge alors la vue avec le widget. Si la modification échoue (droits i
 
 **Droits** : modifier une vue demande de pouvoir modifier la structure du document (propriétaire, ou éditeur sans règle d'accès contraire).
 
-**Liste des widgets** : `widgets.json` (nom, famille, description, adresse de la version stable `/v1/`). Seules les adresses `https://lab17bis.github.io/` sont acceptées.
+**Liste des widgets** : `widgets.json` (nom, catégorie, description, adresse de la version stable `/v1/`). Seules les adresses `https://lab17bis.github.io/` sont acceptées.
 
 ## Le reprendre et l'adapter
 

@@ -37,20 +37,22 @@
   function rendre() {
     var h = DEMO ? '<p>Dans Grist, ajoutez une vue <strong>Personnalisée</strong> avec l\'adresse de cette page et l\'<strong>accès complet au document</strong> : elle propose ces widgets, et le widget choisi prend sa place. Ici, hors de Grist, chaque widget s\'ouvre en démonstration, avec des données fictives.</p>' :
       '<p>Choisissez le widget à installer dans cette vue. Il remplace cette liste : la vue garde ensuite l\'adresse du widget, comme si vous l\'aviez saisie vous-même. Pour changer de widget plus tard, remettez l\'adresse de cette page dans le panneau de la vue (<em>Widget personnalisé › URL</em>).</p>';
-    catalogue.familles.forEach(function (f) {
-      var ws = catalogue.widgets.filter(function (w) { return w.famille === f; });
-      if (!ws.length) return;
-      h += '<section class="lw-famille"><h2 class="fr-h5">' + esc(f) + '</h2><ul class="lw-grille">';
-      ws.forEach(function (w) {
-        var u = adresseSure(w.adresse);
-        if (!u) return;
-        h += '<li><div class="lw-carte"><h3 class="fr-h6">' + esc(w.nom) + '</h3><p class="fr-text--sm">' + esc(w.description) + '</p>' +
-          (DEMO ? '<a class="fr-btn fr-btn--sm fr-btn--secondary" href="' + esc(u) + '" target="_blank" rel="noopener" title="Démonstration : ' + esc(w.nom) + ' - nouvelle fenêtre">Voir la démonstration</a>' :
-            '<button type="button" class="fr-btn fr-btn--sm" data-widget="' + esc(w.id) + '">Utiliser ce widget<span class="fr-sr-only"> : ' + esc(w.nom) + '</span></button>') +
-          '</div></li>';
-      });
-      h += '</ul></section>';
+    // Une seule grille, rangée par catégorie (l'usage principal du widget) ; la catégorie est rappelée sur chaque carte.
+    var rang = function (w) { var i = (catalogue.categories || []).indexOf(w.categorie); return i < 0 ? 999 : i; };
+    var ws = catalogue.widgets.map(function (w, i) { return { w: w, i: i }; })
+      .sort(function (a, b) { return rang(a.w) - rang(b.w) || a.i - b.i; })
+      .map(function (x) { return x.w; });
+    h += '<ul class="lw-grille">';
+    ws.forEach(function (w) {
+      var u = adresseSure(w.adresse);
+      if (!u) return;
+      h += '<li><div class="lw-carte">' + (w.categorie ? '<p class="fr-tag fr-tag--sm lw-categorie">' + esc(w.categorie) + '</p>' : '') +
+        '<h2 class="fr-h6">' + esc(w.nom) + '</h2><p class="fr-text--sm">' + esc(w.description) + '</p>' +
+        (DEMO ? '<a class="fr-btn fr-btn--sm fr-btn--secondary" href="' + esc(u) + '" target="_blank" rel="noopener" title="Démonstration : ' + esc(w.nom) + ' - nouvelle fenêtre">Voir la démonstration</a>' :
+          '<button type="button" class="fr-btn fr-btn--sm" data-widget="' + esc(w.id) + '">Utiliser ce widget<span class="fr-sr-only"> : ' + esc(w.nom) + '</span></button>') +
+        '</div></li>';
     });
+    h += '</ul>';
     liste.innerHTML = h;
   }
 
