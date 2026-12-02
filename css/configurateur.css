@@ -1,5 +1,5 @@
 .lw-page { max-width: 72rem; }
-.lw-categorie { align-self: flex-start; margin: 0; }
+.lw-carte .lw-categorie { align-self: flex-start; flex: none; margin: 0; }
 .lw-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0; }
 .lw-grille > li { padding: 0; }
 .lw-carte { height: 100%; display: flex; flex-direction: column; gap: .5rem; padding: 1.25rem; border: 1px solid var(--border-default-grey); background: var(--background-default-grey); }
