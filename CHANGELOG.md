@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## 2026-12-09 (espacement et débordements)
+- Mise en page : correction d'un défaut qui collait ou faisait chevaucher les champs, cases à cocher et boutons. Dans un volet repliable (`<details>`), Chrome récent faisait déborder chaque champ de 2 rem sur son voisin ; les champs gardent maintenant leur largeur. Les cases à cocher qui se suivent, un champ suivi d'un bouton et les grilles de champs ont un espacement régulier (fichier partagé `commun/espacement.css`).
+- Écrans étroits (520 px et moins) : plus de défilement horizontal de la page ; les onglets de la barre passent sur leur propre ligne et défilent, les tableaux défilent dans leur cadre.
+
+
 ## 2026-12-02 (catégories par usage)
 - La liste des widgets est rangée en huit catégories d'usage (Suivre, Documenter, Décider, Collecter, Valoriser, Visualiser, Organiser, Faciliter) à la place des quatre familles. Une seule grille, ordonnée par catégorie, avec la catégorie rappelée sur chaque carte. `widgets.json` : la clé `familles` devient `categories` et le champ `famille` devient `categorie`. L'adresse du configurateur ne change pas. Correctif : la pastille de catégorie ne s'étire plus dans les cartes de hauteur inégale.
 
