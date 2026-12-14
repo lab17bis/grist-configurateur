@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## 2026-12-14 (page de réglage)
+- Correctif : le graphique et le catalogue s'installaient sur leur page de lecture. Ils s'installent maintenant sur leur éditeur (`editeur.html`), comme le prévoient leurs README : la vue s'ouvre sur les réglages, puis peut être basculée en page d'usage depuis l'onglet *Publication*. Les vues déjà installées gardent leur adresse : pour obtenir l'éditeur, remplacez l'adresse de la vue par `…/grist-graphique/v1/editeur.html` (ou `…/grist-catalogue/v1/editeur.html`).
+- `widgets.json` : champ facultatif `demo`, l'adresse de démonstration ouverte hors de Grist quand la page de réglage n'en montre pas (graphique et catalogue : `?demo`).
+- Nouveau test `tests/test_configurateur.py` (adresse installée dans la vue, liens de démonstration).
+
 ## 2026-12-09 (espacement et débordements)
 - Mise en page : correction d'un défaut qui collait ou faisait chevaucher les champs, cases à cocher et boutons. Dans un volet repliable (`<details>`), Chrome récent faisait déborder chaque champ de 2 rem sur son voisin ; les champs gardent maintenant leur largeur. Les cases à cocher qui se suivent, un champ suivi d'un bouton et les grilles de champs ont un espacement régulier (fichier partagé `commun/espacement.css`).
 - Écrans étroits (520 px et moins) : plus de défilement horizontal de la page ; les onglets de la barre passent sur leur propre ligne et défilent, les tableaux défilent dans leur cadre.

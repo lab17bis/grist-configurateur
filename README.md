@@ -42,7 +42,7 @@ Grist recharge alors la vue avec le widget. Si la modification échoue (droits i
 
 **Droits** : modifier une vue demande de pouvoir modifier la structure du document (propriétaire, ou éditeur sans règle d'accès contraire).
 
-**Liste des widgets** : `widgets.json` (nom, catégorie, description, adresse de la version stable `/v1/`). Seules les adresses `https://lab17bis.github.io/` sont acceptées.
+**Liste des widgets** : `widgets.json` (nom, catégorie, description, adresse de la version stable `/v1/` ; la page de réglage quand le widget en a une, par exemple `editeur.html`, et une adresse de démonstration facultative pour l'ouverture hors de Grist). Seules les adresses `https://lab17bis.github.io/` sont acceptées.
 
 ## Le reprendre et l'adapter
 

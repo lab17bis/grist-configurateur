@@ -46,9 +46,11 @@
     ws.forEach(function (w) {
       var u = adresseSure(w.adresse);
       if (!u) return;
+      // Hors de Grist, une page de réglage ne montre qu'un message : la fiche peut donner une adresse de démonstration.
+      var ud = adresseSure(w.demo) || u;
       h += '<li><div class="lw-carte">' + (w.categorie ? '<p class="fr-tag fr-tag--sm lw-categorie">' + esc(w.categorie) + '</p>' : '') +
         '<h2 class="fr-h6">' + esc(w.nom) + '</h2><p class="fr-text--sm">' + esc(w.description) + '</p>' +
-        (DEMO ? '<a class="fr-btn fr-btn--sm fr-btn--secondary" href="' + esc(u) + '" target="_blank" rel="noopener" title="Démonstration : ' + esc(w.nom) + ' - nouvelle fenêtre">Voir la démonstration</a>' :
+        (DEMO ? '<a class="fr-btn fr-btn--sm fr-btn--secondary" href="' + esc(ud) + '" target="_blank" rel="noopener" title="Démonstration : ' + esc(w.nom) + ' - nouvelle fenêtre">Voir la démonstration</a>' :
           '<button type="button" class="fr-btn fr-btn--sm" data-widget="' + esc(w.id) + '">Utiliser ce widget<span class="fr-sr-only"> : ' + esc(w.nom) + '</span></button>') +
         '</div></li>';
     });
