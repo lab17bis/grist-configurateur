@@ -12,14 +12,14 @@ Chaque widget du Lab a sa propre adresse (`…/grist-reunion/v1/`, `…/grist-ca
 
 | Catégorie (usage principal) | Widgets |
 | --- | --- |
-| Suivre | Management visuel, suivi de projets |
+| Suivre | Management visuel, suivi de projets, suivi budgétaire |
 | Documenter | Réunions |
 | Décider | Consultation |
 | Collecter | Questionnaire (éditeur) |
 | Valoriser | Catalogue |
 | Visualiser | Graphiques et tableaux de bord, carte |
 | Organiser | Graphe et organigramme, annuaire |
-| Faciliter | Portail |
+| Faciliter | Portail, accès et droits |
 
 La liste est rangée par catégorie, chaque carte rappelle la sienne.
 

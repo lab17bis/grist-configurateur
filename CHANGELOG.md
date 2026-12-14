@@ -1,5 +1,8 @@
 # Journal des modifications
 
+## 2026-12-14 (nouveaux widgets)
+- Deux widgets ajoutés à la liste : le suivi budgétaire (grist-budget, catégorie Suivre) et les accès et droits (grist-acces, catégorie Faciliter).
+
 ## 2026-12-14 (page de réglage)
 - Correctif : le graphique et le catalogue s'installaient sur leur page de lecture. Ils s'installent maintenant sur leur éditeur (`editeur.html`), comme le prévoient leurs README : la vue s'ouvre sur les réglages, puis peut être basculée en page d'usage depuis l'onglet *Publication*. Les vues déjà installées gardent leur adresse : pour obtenir l'éditeur, remplacez l'adresse de la vue par `…/grist-graphique/v1/editeur.html` (ou `…/grist-catalogue/v1/editeur.html`).
 - `widgets.json` : champ facultatif `demo`, l'adresse de démonstration ouverte hors de Grist quand la page de réglage n'en montre pas (graphique et catalogue : `?demo`).

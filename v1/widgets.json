@@ -4,6 +4,7 @@
   "widgets": [
     { "id": "management", "nom": "Management visuel", "categorie": "Suivre", "description": "Priorités, signalements et escalades, charge de l'équipe, à deux niveaux.", "adresse": "https://lab17bis.github.io/grist-management/v1/", "acces": "full" },
     { "id": "projet", "nom": "Suivi de projets", "categorie": "Suivre", "description": "Base des projets, plan d'action, journal, documents et rendez-vous.", "adresse": "https://lab17bis.github.io/grist-projet/v1/", "acces": "full" },
+    { "id": "budget", "nom": "Suivi budgétaire", "categorie": "Suivre", "description": "Enveloppes, dépenses et recettes prévues, engagées, payées, et communication publique sans le détail.", "adresse": "https://lab17bis.github.io/grist-budget/v1/", "acces": "full" },
     { "id": "reunion", "nom": "Réunions", "categorie": "Documenter", "description": "Ordre du jour participatif, séance, compte rendu et suivi des actions.", "adresse": "https://lab17bis.github.io/grist-reunion/v1/", "acces": "full" },
     { "id": "consultation", "nom": "Consultation", "categorie": "Décider", "description": "Propositions, critères et vote, avec page publique.", "adresse": "https://lab17bis.github.io/grist-consultation/v1/", "acces": "full" },
     { "id": "questionnaire", "nom": "Questionnaire", "categorie": "Collecter", "description": "Éditeur de questionnaire avec logique conditionnelle.", "adresse": "https://lab17bis.github.io/grist-questionnaire/v1/editeur.html", "acces": "full" },
@@ -12,6 +13,7 @@
     { "id": "carte", "nom": "Carte", "categorie": "Visualiser", "description": "Les lignes d'une table sur une carte au fond de l'IGN.", "adresse": "https://lab17bis.github.io/grist-carte/v1/", "acces": "full" },
     { "id": "annuaire", "nom": "Annuaire", "categorie": "Organiser", "description": "Personnes et structures, doublons, fiche de chacun.", "adresse": "https://lab17bis.github.io/grist-annuaire/v1/", "acces": "full" },
     { "id": "graphe", "nom": "Graphe et organigramme", "categorie": "Organiser", "description": "Les acteurs et leurs liens, ou un organigramme.", "adresse": "https://lab17bis.github.io/grist-graphe/v1/", "acces": "full" },
-    { "id": "portail", "nom": "Portail", "categorie": "Faciliter", "description": "Rassemble les pages publiques des outils en un site.", "adresse": "https://lab17bis.github.io/grist-portail/v1/widget.html", "acces": "full" }
+    { "id": "portail", "nom": "Portail", "categorie": "Faciliter", "description": "Rassemble les pages publiques des outils en un site.", "adresse": "https://lab17bis.github.io/grist-portail/v1/widget.html", "acces": "full" },
+    { "id": "acces", "nom": "Accès et droits", "categorie": "Faciliter", "description": "Qui peut lire quoi dans le document, alertes sur les données exposées, gestion des règles et des rôles.", "adresse": "https://lab17bis.github.io/grist-acces/v1/", "acces": "full" }
   ]
 }
