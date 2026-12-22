@@ -6,9 +6,8 @@
  * collant l'adresse du widget à la main. Aucun cadre dans un cadre, aucune option ajoutée : le configurateur disparaît.
  *
  * Pour retrouver sa vue parmi celles du document, le configurateur cherche les vues personnalisées qui portent sa propre
- * adresse. S'il y en a une seule, c'est la sienne. S'il y en a plusieurs, il ne devine pas : il donne l'adresse à coller.
- * (Une option posée par un widget reste « non enregistrée » dans Grist tant qu'on ne clique pas sur Enregistrer :
- * elle ne peut pas servir à reconnaître la vue.) Il faut l'accès complet au document.
+ * adresse. S'il y en a une seule, c'est la sienne. S'il y en a plusieurs, il demande dans quelle page installer le widget.
+ * Il faut l'accès complet au document.
  * Hors de Grist (page ouverte directement), la liste propose d'ouvrir la démonstration de chaque widget.
  */
 (function () {
@@ -58,36 +57,64 @@
     liste.innerHTML = h;
   }
 
-  // Trouve la vue du configurateur (celle qui porte le jeton) et remplace son adresse par celle du widget choisi.
-  function installer(w) {
-    var u = adresseSure(w.adresse);
-    var moi = normale(location.href), plusieurs = false;
-    var boutons = liste.querySelectorAll('button[data-widget]');
-    Array.prototype.forEach.call(boutons, function (b) { b.disabled = true; });
-    message('info', 'Installation de « ' + esc(w.nom) + ' »…');
-    return grist.docApi.fetchTable('_grist_Views_section').then(function (c) {
-      var trouvees = lignes(c).filter(function (s) {
+  // Vues du document qui portent l'adresse du configurateur, avec le nom de leur page.
+  function vuesConfigurateur() {
+    var moi = normale(location.href);
+    return Promise.all([grist.docApi.fetchTable('_grist_Views_section'), grist.docApi.fetchTable('_grist_Views')]).then(function (t) {
+      var pages = {}; lignes(t[1]).forEach(function (v) { pages[v.id] = v.name; });
+      return lignes(t[0]).filter(function (s) {
         if (s.parentKey !== 'custom') return false;
         try { var o = JSON.parse(s.options || '{}'), v = typeof o.customView === 'string' ? JSON.parse(o.customView) : (o.customView || {}); return normale(v.url || '') === moi; } catch (e) { return false; }
-      });
-      plusieurs = trouvees.length > 1;
-      if (trouvees.length !== 1) throw new Error('vue introuvable');
-      var s = trouvees[0], o = JSON.parse(s.options || '{}'), cv = {};
+      }).map(function (s) { return { section: s, page: pages[s.parentId] || 'Page sans nom', titre: String(s.title || '').trim() }; });
+    });
+  }
+  function boutons(actifs) { Array.prototype.forEach.call(liste.querySelectorAll('button[data-widget]'), function (b) { b.disabled = !actifs; }); }
+
+  // Remplace l'adresse de la vue par celle du widget choisi. Plusieurs vues utilisent le configurateur : la personne
+  // indique laquelle est devant elle (un widget ne connaît pas sa propre vue).
+  function installer(w, idVue) {
+    var u = adresseSure(w.adresse);
+    boutons(false);
+    message('info', 'Installation de « ' + esc(w.nom) + ' »…');
+    return vuesConfigurateur().then(function (vues) {
+      var trouvees = idVue ? vues.filter(function (v) { return v.section.id === idVue; }) : vues;
+      if (trouvees.length > 1) { choisirVue(w, trouvees); return null; }
+      if (!trouvees.length) throw new Error('vue introuvable');
+      var s = trouvees[0].section, o = JSON.parse(s.options || '{}'), cv = {};
       try { cv = typeof o.customView === 'string' ? JSON.parse(o.customView) : (o.customView || {}); } catch (e) { cv = {}; }
       cv.url = u; cv.mode = 'url'; cv.access = w.acces || cv.access || 'full'; cv.widgetOptions = null; cv.widgetId = null; cv.widgetDef = null; cv.pluginId = ''; cv.sectionId = '';
       o.customView = JSON.stringify(cv);
       var maj = { options: JSON.stringify(o) };
       if (!String(s.title || '').trim()) maj.title = w.nom;
-      // Grist recharge la vue avec la nouvelle adresse : le configurateur disparaît.
-      return grist.docApi.applyUserActions([['UpdateRecord', '_grist_Views_section', s.id, maj]]);
+      // Grist recharge la vue avec la nouvelle adresse : le configurateur disparaît (sauf si la personne a choisi une autre vue).
+      return grist.docApi.applyUserActions([['UpdateRecord', '_grist_Views_section', s.id, maj]]).then(function () {
+        boutons(true);
+        message('success', '« ' + esc(w.nom) + ' » est installé dans la page « ' + esc(trouvees[0].page) + ' ».');
+      });
     }).catch(function (err) {
-      Array.prototype.forEach.call(boutons, function (b) { b.disabled = false; });
+      boutons(true);
       var droits = /access|permission|droit|denied|blocked/i.test(String((err && err.message) || err));
-      message('error', (plusieurs ? 'Plusieurs vues de ce document utilisent le configurateur : il ne peut pas savoir laquelle est celle-ci.' : droits ? 'Grist a refusé la modification de la vue : il faut pouvoir modifier la structure du document (propriétaire ou éditeur) et l\'accès complet au document.' :
+      message('error', (droits ? 'Grist a refusé la modification de la vue : il faut pouvoir modifier la structure du document (propriétaire ou éditeur) et l\'accès complet au document.' :
         'La vue n\'a pas pu être modifiée automatiquement.') +
         ' Vous pouvez le faire à la main : dans le panneau de la vue (<em>Widget personnalisé</em>), remplacez l\'adresse par <code class="lw-adresse">' + esc(u) + '</code>, puis accordez l\'accès complet.');
     });
   }
+  function choisirVue(w, vues) {
+    boutons(true);
+    zoneMessage.innerHTML = '<div class="fr-callout fr-mb-3w"><h2 class="fr-callout__title fr-h6" tabindex="-1" id="lw-choix">Où installer « ' + esc(w.nom) + ' » ?</h2>' +
+      '<p class="fr-callout__text fr-text--sm">Plusieurs vues de ce document utilisent le configurateur. Choisissez la page où vous êtes.</p><ul class="fr-btns-group fr-btns-group--sm fr-btns-group--inline fr-mt-2w">' +
+      vues.map(function (v, i) {
+        var meme = vues.filter(function (x) { return x.page === v.page; }).length > 1;
+        return '<li><button type="button" class="fr-btn fr-btn--secondary" data-vue="' + v.section.id + '" data-pour="' + esc(w.id) + '">' + esc(v.page) + (v.titre ? ' : ' + esc(v.titre) : meme ? ' (vue ' + (i + 1) + ')' : '') + '</button></li>';
+      }).join('') + '</ul></div>';
+    var t = document.getElementById('lw-choix'); if (t) t.focus();
+  }
+  zoneMessage.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-vue]');
+    if (!b || !catalogue) return;
+    var w = catalogue.widgets.filter(function (x) { return x.id === b.getAttribute('data-pour'); })[0];
+    if (w) installer(w, Number(b.getAttribute('data-vue')));
+  });
 
   liste.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-widget]');

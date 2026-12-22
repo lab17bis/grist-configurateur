@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## 2026-12-22 (corrections issues de l'audit)
+- Plusieurs vues du document utilisent le configurateur : il demande dans quelle page installer le widget, au lieu de renoncer.
+- Documentation du fonctionnement mise à jour.
+- Publication : contrôle rapide des pages (`tests/test_fumee.py`), étiquette à chaque version stable (`outils/publier-version.sh`) et retour arrière (`outils/revenir-version.sh`).
+
 ## 2026-12-14 (nouveaux widgets)
 - Deux widgets ajoutés à la liste : le suivi budgétaire (grist-budget, catégorie Suivre) et les accès et droits (grist-acces, catégorie Faciliter).
 
