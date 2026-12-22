@@ -34,8 +34,8 @@ La liste est rangée par catégorie, chaque carte rappelle la sienne.
 ## Comment ça marche
 
 Le configurateur ne met pas de cadre dans un cadre et n'ajoute rien au document. Au clic, il :
-1. pose une option temporaire sur sa vue (un jeton), pour la reconnaître ;
-2. relit les vues du document et retrouve celle qui porte ce jeton ;
+1. cherche dans le document les vues qui portent sa propre adresse ;
+2. s'il y en a plusieurs, demande dans quelle page installer le widget ;
 3. remplace l'adresse de cette vue par celle du widget choisi, avec l'accès complet, et efface ses options.
 
 Grist recharge alors la vue avec le widget. Si la modification échoue (droits insuffisants, vue introuvable), le configurateur affiche l'adresse du widget à coller à la main.
@@ -54,6 +54,12 @@ Grist recharge alors la vue avec le widget. Si la modification échoue (droits i
 | `widgets.json` | La liste des widgets proposés |
 | `vendor/dsfr/` | Système de design de l'État |
 | `outils/figer-version.sh` | Copie la version en cours dans `vN/` |
+
+## Version stable et version d'essai
+
+L'adresse `…/v1/` est la version stable : c'est la seule à utiliser dans un document en service. L'adresse sans numéro suit la version en cours et sert à essayer les nouveautés.
+
+Pour publier une nouvelle version stable : essayez d'abord à l'adresse sans numéro, puis lancez `sh outils/publier-version.sh 1` (ou `2` pour une version qui change les tables). Le script contrôle les pages, copie la version, pose une étiquette et publie. En cas de problème, `sh outils/revenir-version.sh <étiquette>` remet la version stable dans un état antérieur.
 
 ## Licence
 

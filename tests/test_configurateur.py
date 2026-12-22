@@ -10,7 +10,10 @@ PORT = os.environ.get('PORT', 8781); base = f'http://localhost:{PORT}'
 STUB = """
 window.__actions = [];
 window.grist = { ready: function(){}, docApi: {
-  fetchTable: function(t){ return Promise.resolve({ id:[7], parentKey:['custom'], title:[''],
+  fetchTable: function(t){ if (t === '_grist_Views') return Promise.resolve({ id:[1,2], name:['Accueil','Suivi'] });
+    if (window.__deux) { var o = JSON.stringify({customView: JSON.stringify({url: location.origin + '/index.html', mode:'url', access:'full'})});
+      return Promise.resolve({ id:[7,8], parentKey:['custom','custom'], parentId:[1,2], title:['',''], options:[o,o] }); }
+    return Promise.resolve({ id:[7], parentId:[1], parentKey:['custom'], title:[''],
     options:[JSON.stringify({customView: JSON.stringify({url: location.origin + '/index.html', mode:'url', access:'full'})})] }); },
   applyUserActions: function(a){ window.__actions.push(a); return Promise.resolve([]); } } };
 """
@@ -39,6 +42,13 @@ with sync_playwright() as p:
             o = json.loads(acts[0][0][3]['options']); url = json.loads(o['customView'])['url']
         verifier(f'{nom} : la vue reçoit {fin}', url.endswith(fin))
         h.reload(); h.wait_for_timeout(1000)
+    # 3. Deux vues portent le configurateur : la personne choisit la page, et seule cette vue change
+    h.frames[1].evaluate("window.__actions = []; window.__deux = true")
+    fr.locator('[data-widget="carte"]').click(); h.wait_for_timeout(500)
+    verifier('deux vues : rien n\'est modifié avant le choix', h.frames[1].evaluate("window.__actions.length") == 0 and fr.locator('[data-vue]').count() == 2)
+    fr.locator('[data-vue]', has_text='Suivi').click(); h.wait_for_timeout(500)
+    acts = h.frames[1].evaluate("window.__actions")
+    verifier('deux vues : la vue choisie reçoit le widget', len(acts) == 1 and acts[0][0][2] == 8 and '/grist-carte/v1/' in acts[0][0][3]['options'])
     verifier('aucune erreur JavaScript', not err)
     b.close()
 print(f'{ok} OK, {ko} échec(s)'); raise SystemExit(1 if ko else 0)
