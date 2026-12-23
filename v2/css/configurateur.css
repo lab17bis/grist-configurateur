@@ -1,0 +1,13 @@
+.lw-page { max-width: 72rem; }
+.lw-carte .lw-categorie { align-self: flex-start; flex: none; margin: 0; }
+.lw-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0; }
+.lw-grille > li { padding: 0; }
+.lw-carte { height: 100%; display: flex; flex-direction: column; gap: .5rem; padding: 1.25rem; border: 1px solid var(--border-default-grey); background: var(--background-default-grey); }
+.lw-carte h2 { margin: 0; }
+.lw-carte p { margin: 0; }
+.lw-carte .lw-present { align-self: flex-start; }
+.lw-carte .lw-cree { color: var(--text-mention-grey); }
+.lw-carte .fr-btn { margin-top: auto; }
+.lw-carte .fr-btn { align-self: flex-start; }
+.lw-pied { margin-top: 2.5rem; color: var(--text-mention-grey); }
+.lw-adresse { word-break: break-all; }
