@@ -27,6 +27,17 @@
   function normale(u) {
     try { var x = new URL(u, location.href); return (x.origin + x.pathname).replace(/index\.html$/, '').replace(/\/?$/, '/'); } catch (e) { return ''; }
   }
+  // Dépôt d'une adresse de widget (grist-carte, grist-budget…), ou '' si ce n'est pas un widget de la liste.
+  function depotDe(u) { u = adresseSure(u); return u ? new URL(u).pathname.split('/')[1] || '' : ''; }
+  // Widgets déjà posés dans une vue du document : { 'grist-carte': true }
+  var presents = {};
+  function urlDe(s) {
+    try { var o = JSON.parse(s.options || '{}'), v = typeof o.customView === 'string' ? JSON.parse(o.customView) : (o.customView || {}); return v.url || ''; } catch (e) { return ''; }
+  }
+  function relever(sections) {
+    presents = {};
+    lignes(sections).forEach(function (s) { var d = s.parentKey === 'custom' && depotDe(urlDe(s)); if (d) presents[d] = true; });
+  }
   function lignes(c) {
     var ids = c.id || [], r = [];
     for (var i = 0; i < ids.length; i++) { var l = {}; Object.keys(c).forEach(function (k) { l[k] = c[k][i]; }); r.push(l); }
@@ -48,7 +59,9 @@
       // Hors de Grist, une page de réglage ne montre qu'un message : la fiche peut donner une adresse de démonstration.
       var ud = adresseSure(w.demo) || u;
       h += '<li><div class="lw-carte">' + (w.categorie ? '<p class="fr-tag fr-tag--sm lw-categorie">' + esc(w.categorie) + '</p>' : '') +
+        (presents[depotDe(u)] ? '<p class="fr-badge fr-badge--sm fr-badge--info fr-badge--no-icon lw-present">Déjà dans ce document</p>' : '') +
         '<h2 class="fr-h6">' + esc(w.nom) + '</h2><p class="fr-text--sm">' + esc(w.description) + '</p>' +
+        (w.cree ? '<p class="fr-text--xs lw-cree">' + esc(w.cree) + '</p>' : '') +
         (DEMO ? '<a class="fr-btn fr-btn--sm fr-btn--secondary" href="' + esc(ud) + '" target="_blank" rel="noopener" title="Démonstration : ' + esc(w.nom) + ' - nouvelle fenêtre">Voir la démonstration</a>' :
           '<button type="button" class="fr-btn fr-btn--sm" data-widget="' + esc(w.id) + '">Utiliser ce widget<span class="fr-sr-only"> : ' + esc(w.nom) + '</span></button>') +
         '</div></li>';
@@ -63,8 +76,7 @@
     return Promise.all([grist.docApi.fetchTable('_grist_Views_section'), grist.docApi.fetchTable('_grist_Views')]).then(function (t) {
       var pages = {}; lignes(t[1]).forEach(function (v) { pages[v.id] = v.name; });
       return lignes(t[0]).filter(function (s) {
-        if (s.parentKey !== 'custom') return false;
-        try { var o = JSON.parse(s.options || '{}'), v = typeof o.customView === 'string' ? JSON.parse(o.customView) : (o.customView || {}); return normale(v.url || '') === moi; } catch (e) { return false; }
+        return s.parentKey === 'custom' && normale(urlDe(s)) === moi;
       }).map(function (s) { return { section: s, page: pages[s.parentId] || 'Page sans nom', titre: String(s.title || '').trim() }; });
     });
   }
@@ -128,7 +140,7 @@
     if (DEMO) { rendre(); return; }
     grist.ready({ requiredAccess: 'full' });
     // Sans accès complet, Grist refuse la lecture des vues : le configurateur le dit au lieu d'échouer au clic.
-    return grist.docApi.fetchTable('_grist_Views_section').then(rendre, function () {
+    return grist.docApi.fetchTable('_grist_Views_section').then(function (t) { relever(t); rendre(); }, function () {
       liste.innerHTML = '';
       message('warning', 'Le configurateur a besoin de l\'<strong>accès complet au document</strong> pour installer un widget dans cette vue. Accordez-le dans le panneau de droite (<em>Widget personnalisé › Accès</em>).');
     });

@@ -1,19 +1,136 @@
 {
-  "description": "Liste des widgets proposés par le configurateur. Chaque entrée : identifiant, nom, catégorie (l'usage principal du widget), description courte, adresse de la version stable à ouvrir dans Grist (la page de réglage quand le widget en a une), adresse de démonstration facultative (hors Grist), accès demandé.",
-  "categories": ["Suivre", "Documenter", "Décider", "Collecter", "Valoriser", "Visualiser", "Organiser", "Faciliter"],
+  "description": "Liste des widgets proposés par le configurateur. Chaque entrée : identifiant, nom, catégorie (l'usage principal du widget), description courte, adresse de la version stable à ouvrir dans Grist (la page de réglage quand le widget en a une), adresse de démonstration facultative (hors Grist), accès demandé, ce que l'installation crée dans un document vide (cree).",
+  "categories": [
+    "Suivre",
+    "Documenter",
+    "Décider",
+    "Collecter",
+    "Valoriser",
+    "Visualiser",
+    "Organiser",
+    "Faciliter"
+  ],
   "widgets": [
-    { "id": "management", "nom": "Management visuel", "categorie": "Suivre", "description": "Priorités, signalements et escalades, charge de l'équipe, à deux niveaux.", "adresse": "https://lab17bis.github.io/grist-management/v1/", "acces": "full" },
-    { "id": "projet", "nom": "Suivi de projets", "categorie": "Suivre", "description": "Base des projets, plan d'action, journal, documents et rendez-vous.", "adresse": "https://lab17bis.github.io/grist-projet/v1/", "acces": "full" },
-    { "id": "budget", "nom": "Suivi budgétaire", "categorie": "Suivre", "description": "Enveloppes, dépenses et recettes prévues, engagées, payées, et communication publique sans le détail.", "adresse": "https://lab17bis.github.io/grist-budget/v1/", "acces": "full" },
-    { "id": "reunion", "nom": "Réunions", "categorie": "Documenter", "description": "Ordre du jour participatif, séance, compte rendu et suivi des actions.", "adresse": "https://lab17bis.github.io/grist-reunion/v1/", "acces": "full" },
-    { "id": "consultation", "nom": "Consultation", "categorie": "Décider", "description": "Propositions, critères et vote, avec page publique.", "adresse": "https://lab17bis.github.io/grist-consultation/v1/", "acces": "full" },
-    { "id": "questionnaire", "nom": "Questionnaire", "categorie": "Collecter", "description": "Éditeur de questionnaire avec logique conditionnelle.", "adresse": "https://lab17bis.github.io/grist-questionnaire/v1/editeur.html", "acces": "full" },
-    { "id": "catalogue", "nom": "Catalogue", "categorie": "Valoriser", "description": "Cartes, fiches, recherche et filtres sur une table.", "adresse": "https://lab17bis.github.io/grist-catalogue/v1/editeur.html", "demo": "https://lab17bis.github.io/grist-catalogue/v1/?demo", "acces": "full" },
-    { "id": "graphique", "nom": "Graphiques et tableaux de bord", "categorie": "Visualiser", "description": "Indicateurs chiffrés, graphiques et tableaux.", "adresse": "https://lab17bis.github.io/grist-graphique/v1/editeur.html", "demo": "https://lab17bis.github.io/grist-graphique/v1/?demo", "acces": "full" },
-    { "id": "carte", "nom": "Carte", "categorie": "Visualiser", "description": "Les lignes d'une table sur une carte au fond de l'IGN.", "adresse": "https://lab17bis.github.io/grist-carte/v1/", "acces": "full" },
-    { "id": "annuaire", "nom": "Annuaire", "categorie": "Organiser", "description": "Personnes et structures, doublons, fiche de chacun.", "adresse": "https://lab17bis.github.io/grist-annuaire/v1/", "acces": "full" },
-    { "id": "graphe", "nom": "Graphe et organigramme", "categorie": "Organiser", "description": "Les acteurs et leurs liens, ou un organigramme.", "adresse": "https://lab17bis.github.io/grist-graphe/v1/", "acces": "full" },
-    { "id": "portail", "nom": "Portail", "categorie": "Faciliter", "description": "Rassemble les pages publiques des outils en un site.", "adresse": "https://lab17bis.github.io/grist-portail/v1/widget.html", "acces": "full" },
-    { "id": "acces", "nom": "Accès et droits", "categorie": "Faciliter", "description": "Qui peut lire quoi dans le document, alertes sur les données exposées, gestion des règles et des rôles.", "adresse": "https://lab17bis.github.io/grist-acces/v1/", "acces": "full" }
+    {
+      "id": "management",
+      "nom": "Management visuel",
+      "categorie": "Suivre",
+      "description": "Priorités, signalements et escalades, charge de l'équipe, à deux niveaux.",
+      "adresse": "https://lab17bis.github.io/grist-management/v1/",
+      "acces": "full",
+      "cree": "Crée 5 tables et propose 22 règles d'accès."
+    },
+    {
+      "id": "projet",
+      "nom": "Suivi de projets",
+      "categorie": "Suivre",
+      "description": "Base des projets, plan d'action, journal, documents et rendez-vous.",
+      "adresse": "https://lab17bis.github.io/grist-projet/v1/",
+      "acces": "full",
+      "cree": "Crée 9 tables et leurs 98 règles d'accès."
+    },
+    {
+      "id": "budget",
+      "nom": "Suivi budgétaire",
+      "categorie": "Suivre",
+      "description": "Enveloppes, dépenses et recettes prévues, engagées, payées, et communication publique sans le détail.",
+      "adresse": "https://lab17bis.github.io/grist-budget/v1/",
+      "acces": "full",
+      "cree": "Crée 2 tables et propose 10 règles d'accès."
+    },
+    {
+      "id": "reunion",
+      "nom": "Réunions",
+      "categorie": "Documenter",
+      "description": "Ordre du jour participatif, séance, compte rendu et suivi des actions.",
+      "adresse": "https://lab17bis.github.io/grist-reunion/v1/",
+      "acces": "full",
+      "cree": "Crée 4 tables et une règle d'accès, en propose d'autres selon les réglages."
+    },
+    {
+      "id": "consultation",
+      "nom": "Consultation",
+      "categorie": "Décider",
+      "description": "Propositions, critères et vote, avec page publique.",
+      "adresse": "https://lab17bis.github.io/grist-consultation/v1/",
+      "acces": "full",
+      "cree": "Crée 5 tables et 5 règles d'accès."
+    },
+    {
+      "id": "questionnaire",
+      "nom": "Questionnaire",
+      "categorie": "Collecter",
+      "description": "Éditeur de questionnaire avec logique conditionnelle.",
+      "adresse": "https://lab17bis.github.io/grist-questionnaire/v1/editeur.html",
+      "acces": "full",
+      "cree": "Utilise une table du document et y ajoute une colonne de réglages.",
+      "demo": "https://lab17bis.github.io/grist-questionnaire/formulaire.html?demo"
+    },
+    {
+      "id": "catalogue",
+      "nom": "Catalogue",
+      "categorie": "Valoriser",
+      "description": "Cartes, fiches, recherche et filtres sur une table.",
+      "adresse": "https://lab17bis.github.io/grist-catalogue/v1/editeur.html",
+      "demo": "https://lab17bis.github.io/grist-catalogue/v1/?demo",
+      "acces": "full",
+      "cree": "Utilise une table du document et y ajoute une colonne de réglages."
+    },
+    {
+      "id": "graphique",
+      "nom": "Graphiques et tableaux de bord",
+      "categorie": "Visualiser",
+      "description": "Indicateurs chiffrés, graphiques et tableaux.",
+      "adresse": "https://lab17bis.github.io/grist-graphique/v1/editeur.html",
+      "demo": "https://lab17bis.github.io/grist-graphique/v1/?demo",
+      "acces": "full",
+      "cree": "Utilise vos tables et ajoute une colonne de réglages."
+    },
+    {
+      "id": "carte",
+      "nom": "Carte",
+      "categorie": "Visualiser",
+      "description": "Les lignes d'une table sur une carte au fond de l'IGN.",
+      "adresse": "https://lab17bis.github.io/grist-carte/v1/",
+      "acces": "full",
+      "cree": "Utilise une table du document, ne crée rien."
+    },
+    {
+      "id": "annuaire",
+      "nom": "Annuaire",
+      "categorie": "Organiser",
+      "description": "Personnes et structures, doublons, fiche de chacun.",
+      "adresse": "https://lab17bis.github.io/grist-annuaire/v1/",
+      "acces": "full",
+      "cree": "Crée 3 tables et 18 règles d'accès."
+    },
+    {
+      "id": "graphe",
+      "nom": "Graphe et organigramme",
+      "categorie": "Organiser",
+      "description": "Les acteurs et leurs liens, ou un organigramme.",
+      "adresse": "https://lab17bis.github.io/grist-graphe/v1/",
+      "acces": "full",
+      "cree": "Utilise vos tables. Crée une table de liens si vous en avez besoin."
+    },
+    {
+      "id": "portail",
+      "nom": "Portail",
+      "categorie": "Faciliter",
+      "description": "Rassemble les pages publiques des outils en un site.",
+      "adresse": "https://lab17bis.github.io/grist-portail/v1/widget.html",
+      "acces": "full",
+      "cree": "Crée 1 table.",
+      "demo": "https://lab17bis.github.io/grist-portail/index.html?demo"
+    },
+    {
+      "id": "acces",
+      "nom": "Accès et droits",
+      "categorie": "Faciliter",
+      "description": "Qui peut lire quoi dans le document, alertes sur les données exposées, gestion des règles et des rôles.",
+      "adresse": "https://lab17bis.github.io/grist-acces/v1/",
+      "acces": "full",
+      "cree": "Ne crée rien sans votre demande."
+    }
   ]
 }

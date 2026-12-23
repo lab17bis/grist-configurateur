@@ -13,6 +13,8 @@ window.grist = { ready: function(){}, docApi: {
   fetchTable: function(t){ if (t === '_grist_Views') return Promise.resolve({ id:[1,2], name:['Accueil','Suivi'] });
     if (window.__deux) { var o = JSON.stringify({customView: JSON.stringify({url: location.origin + '/index.html', mode:'url', access:'full'})});
       return Promise.resolve({ id:[7,8], parentKey:['custom','custom'], parentId:[1,2], title:['',''], options:[o,o] }); }
+    if (window.__present) { var c = JSON.stringify({customView: JSON.stringify({url: location.origin + '/index.html'})}), j = JSON.stringify({customView: JSON.stringify({url: 'https://lab17bis.github.io/grist-projet/v1/'})});
+      return Promise.resolve({ id:[7,9], parentKey:['custom','custom'], parentId:[1,2], title:['',''], options:[c,j] }); }
     return Promise.resolve({ id:[7], parentId:[1], parentKey:['custom'], title:[''],
     options:[JSON.stringify({customView: JSON.stringify({url: location.origin + '/index.html', mode:'url', access:'full'})})] }); },
   applyUserActions: function(a){ window.__actions.push(a); return Promise.resolve([]); } } };
@@ -25,7 +27,7 @@ with sync_playwright() as p:
     liens = pg.evaluate("() => Object.fromEntries(Array.from(document.querySelectorAll('.lw-carte')).map(c => [c.querySelector('h2').textContent, c.querySelector('a').href]))")
     verifier('démo du graphique : ?demo', liens['Graphiques et tableaux de bord'].endswith('/grist-graphique/v1/?demo'))
     verifier('démo du catalogue : ?demo', liens['Catalogue'].endswith('/grist-catalogue/v1/?demo'))
-    verifier('démo du questionnaire inchangée (page de réglage)', liens['Questionnaire'].endswith('/grist-questionnaire/v1/editeur.html'))
+    verifier('démo du questionnaire : formulaire fictif', liens['Questionnaire'].endswith('/grist-questionnaire/formulaire.html?demo'))
     verifier('démo des autres widgets inchangée', liens['Carte'].endswith('/grist-carte/v1/'))
     # 2. Dans Grist (faux Grist dans un cadre) : adresse installée
     h = b.new_page(); h.add_init_script(STUB)
@@ -42,6 +44,11 @@ with sync_playwright() as p:
             o = json.loads(acts[0][0][3]['options']); url = json.loads(o['customView'])['url']
         verifier(f'{nom} : la vue reçoit {fin}', url.endswith(fin))
         h.reload(); h.wait_for_timeout(1000)
+    # Widget déjà posé dans une vue du document, et ce que l'installation crée
+    verifier('rien de présent : aucun badge', fr.locator('.lw-present').count() == 0)
+    verifier('chaque carte dit ce que l\'installation crée', fr.locator('.lw-cree').count() == fr.locator('.lw-carte').count())
+    h.evaluate("0"); h.add_init_script("window.__present = true"); h.reload(); h.wait_for_timeout(1000)
+    verifier('Déjà dans ce document : une seule carte', fr.locator('.lw-present').count() == 1 and fr.locator('.lw-carte:has(.lw-present) h2').inner_text() == 'Suivi de projets')
     # 3. Deux vues portent le configurateur : la personne choisit la page, et seule cette vue change
     h.frames[1].evaluate("window.__actions = []; window.__deux = true")
     fr.locator('[data-widget="carte"]').click(); h.wait_for_timeout(500)
