@@ -1,9 +1,7 @@
 # Journal des modifications
 
-## Version 2, 2026-12-23
+## 2026-12-24
 
-- Version 2 : une nouvelle adresse, `v2/`. La version 1 reste en service, inchangée. Pour changer, remplacez `v1` par `v2` dans l'adresse du widget ; tables et réglages sont repris tels quels.
-- Les widgets installés sont en version 2. Les vues déjà posées ne changent pas.
 
 ## 2026-12-23
 
