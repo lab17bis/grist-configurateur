@@ -1,5 +1,12 @@
 # Journal des modifications
 
+## 2026-12-23
+
+- Chaque carte dit ce que l'installation crée dans un document vide (tables, règles d'accès).
+- Badge « Déjà dans ce document » quand une vue utilise déjà le widget.
+- Démonstrations du questionnaire et du portail.
+- Thème sombre selon le choix fait dans les widgets.
+
 ## 2026-12-22 (corrections issues de l'audit)
 - Plusieurs vues du document utilisent le configurateur : il demande dans quelle page installer le widget, au lieu de renoncer.
 - Documentation du fonctionnement mise à jour.
