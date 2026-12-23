@@ -27,7 +27,7 @@ with sync_playwright() as p:
     liens = pg.evaluate("() => Object.fromEntries(Array.from(document.querySelectorAll('.lw-carte')).map(c => [c.querySelector('h2').textContent, c.querySelector('a').href]))")
     verifier('démo du graphique : ?demo', liens['Graphiques et tableaux de bord'].endswith('/grist-graphique/v1/?demo'))
     verifier('démo du catalogue : ?demo', liens['Catalogue'].endswith('/grist-catalogue/v1/?demo'))
-    verifier('démo du questionnaire : formulaire fictif', liens['Questionnaire'].endswith('/grist-questionnaire/formulaire.html?demo'))
+    verifier('démo du questionnaire : formulaire fictif', liens['Questionnaire'].endswith('/grist-questionnaire/v1/formulaire.html?demo'))
     verifier('démo des autres widgets inchangée', liens['Carte'].endswith('/grist-carte/v1/'))
     # 2. Dans Grist (faux Grist dans un cadre) : adresse installée
     h = b.new_page(); h.add_init_script(STUB)

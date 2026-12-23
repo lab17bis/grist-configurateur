@@ -64,7 +64,7 @@
       "adresse": "https://lab17bis.github.io/grist-questionnaire/v1/editeur.html",
       "acces": "full",
       "cree": "Utilise une table du document et y ajoute une colonne de réglages.",
-      "demo": "https://lab17bis.github.io/grist-questionnaire/formulaire.html?demo"
+      "demo": "https://lab17bis.github.io/grist-questionnaire/v1/formulaire.html?demo"
     },
     {
       "id": "catalogue",
@@ -121,7 +121,7 @@
       "adresse": "https://lab17bis.github.io/grist-portail/v1/widget.html",
       "acces": "full",
       "cree": "Crée 1 table.",
-      "demo": "https://lab17bis.github.io/grist-portail/index.html?demo"
+      "demo": "https://lab17bis.github.io/grist-portail/v1/index.html?demo"
     },
     {
       "id": "acces",

@@ -1,10 +1,10 @@
 # Journal des modifications
 
-## En essai
+## 2026-12-23
 
 - Chaque carte dit ce que l'installation crée dans un document vide (tables, règles d'accès).
 - Badge « Déjà dans ce document » quand une vue utilise déjà le widget.
-- Démonstrations du questionnaire et du portail (version d'essai, en attendant v1).
+- Démonstrations du questionnaire et du portail.
 - Thème sombre selon le choix fait dans les widgets.
 
 ## 2026-12-22 (corrections issues de l'audit)
