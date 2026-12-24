@@ -1,5 +1,8 @@
 # Journal des modifications
 
+## 2026-12-24
+
+
 ## 2026-12-23
 
 - Chaque carte dit ce que l'installation crée dans un document vide (tables, règles d'accès).

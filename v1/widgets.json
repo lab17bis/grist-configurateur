@@ -27,7 +27,7 @@
       "description": "Base des projets, plan d'action, journal, documents et rendez-vous.",
       "adresse": "https://lab17bis.github.io/grist-projet/v1/",
       "acces": "full",
-      "cree": "Crée 9 tables et leurs 98 règles d'accès."
+      "cree": "Crée 10 tables et leurs 112 règles d'accès."
     },
     {
       "id": "budget",
